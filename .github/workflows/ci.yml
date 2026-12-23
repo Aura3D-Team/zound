@@ -1,0 +1,15 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  zig:
+    # The standard, unit tests, and the library compiled for Windows (without a device module there).
+    uses: Aura3D-Team/aura3d/.github/workflows/zig.yml@main
+    with:
+      siblings: zlinter
+      targets: x86_64-windows-gnu
+    secrets: inherit
