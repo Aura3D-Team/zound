@@ -37,7 +37,7 @@ mixer.update(); // refills the streams
 ## Use it
 
 ```sh
-zig fetch --save git+https://github.com/Aura3D-Team/zound#v0.1.0
+zig fetch --save git+https://github.com/Aura3D-Team/zound
 ```
 
 ```zig
@@ -49,7 +49,7 @@ exe.root_module.addImport("zound_sdl3", zound.module("zound_sdl3"));
 
 ## Build
 
-Needs Zig 0.17.1, and SDL3 for sound. Ogg Vorbis is read by [stb_vorbis](https://github.com/nothings/stb), so an app links libc. A clone of this repository also needs [zlinter](https://github.com/Aura3D-Team/zlinter) in the folder next to it.
+Needs Zig 0.17.1, and SDL3 for sound. Ogg Vorbis is read by [stb_vorbis](https://github.com/nothings/stb), so an app links libc.
 
 | Command | |
 |---|---|

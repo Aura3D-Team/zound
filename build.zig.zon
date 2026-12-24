@@ -9,7 +9,7 @@
             .hash = "N-V-__8AAPO6SAAt5PezzzP3qvu8cNUuMUVz917WmHD1Rmas",
         },
         // Checks the code for `zig build lint`: only developers of this package download it.
-        .zlinter = .{ .path = "../zlinter", .lazy = true },
+        .zlinter = .{ .url = "git+https://github.com/Aura3D-Team/zlinter?ref=main#180f79ea8009bb89bb2fa36ac7937ca9ccc77f12477524bff36ae9441c6bdfbf", .hash = "zlinter-0.1.0-AgQwbx0KAgDpHZSpFdfELTw6kLLtmHFeClsp-docLFZs", .lazy = true },
     },
     .paths = .{ "build.zig", "build.zig.zon", "src", "examples", "LICENSE", "README.md" },
 }

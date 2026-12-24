@@ -55,13 +55,16 @@ fn addSdl3(b: *std.Build, zound: *std.Build.Module) void {
     const target = zound.resolved_target.?;
     const optimize = zound.optimize.?;
     const sdl = b.addTranslateC(.{ .root_source_file = b.path("src/device/sdl.h"), .target = target, .optimize = optimize });
-    sdl.linkSystemLibrary("sdl3", .{});
+    // For the web, Emscripten brings SDL3 when it links the page, and who does that replaces the import `sdl`.
+    const is_web = target.result.os.tag == .emscripten;
+    if (!is_web) sdl.linkSystemLibrary("sdl3", .{});
     const zound_sdl3 = b.addModule("zound_sdl3", .{
         .root_source_file = b.path("src/device/Sdl3.zig"),
         .target = target,
         .optimize = optimize,
         .imports = &.{ .{ .name = "zound", .module = zound }, .{ .name = "sdl", .module = sdl.createModule() } },
     });
+    if (is_web) return;
     zound_sdl3.linkSystemLibrary("sdl3", .{});
 
     const example = b.addExecutable(.{ .name = "spatial", .root_module = b.createModule(.{
