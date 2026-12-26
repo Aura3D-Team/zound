@@ -1,0 +1,12 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  release:
+    # A GitHub release for the tag, described by its part of CHANGELOG.md.
+    uses: Aura3D-Team/aura3d/.github/workflows/release.yml@main
+    permissions:
+      contents: write
