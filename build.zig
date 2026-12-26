@@ -31,10 +31,12 @@ pub fn build(b: *std.Build) void {
     zound.addCSourceFile(.{ .file = b.path("src/c/vorbis.c"), .flags = &.{"-fno-sanitize=undefined"} });
 
     const library = b.addLibrary(.{ .name = "zound", .root_module = zound });
-    // So that cross-compiling checks the library, also without a device. Not for Android, whose libc Zig does not have:
-    // an app brings it with its NDK.
-    if (!target.result.abi.isAndroid()) b.getInstallStep().dependOn(&library.step);
-    b.step("test", "Run the unit tests").dependOn(&b.addRunArtifact(b.addTest(.{ .root_module = zound })).step);
+    const tests = b.addTest(.{ .root_module = zound });
+    // Zig has no libc for Android: `--libc` names the one of its NDK, and that links only dynamically.
+    if (target.result.abi.isAndroid()) tests.linkage = .dynamic;
+    // So that cross-compiling checks all the code, also without a device.
+    b.getInstallStep().dependOn(&tests.step);
+    b.step("test", "Run the unit tests").dependOn(&b.addRunArtifact(tests).step);
     const docs = b.addInstallDirectory(.{ .source_dir = library.getEmittedDocs(), .install_dir = .prefix, .install_subdir = "docs" });
     b.step("docs", "Write the API documentation to zig-out/docs").dependOn(&docs.step);
 

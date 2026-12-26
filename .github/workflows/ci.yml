@@ -7,8 +7,9 @@ on:
 
 jobs:
   zig:
-    # The standard, unit tests, and the library compiled for Windows and WebAssembly (without a device module there).
+    # The standard, the tests on Linux and Windows, the macOS build, and the Android and WebAssembly builds, without a
+    # device module there.
     uses: Aura3D-Team/aura3d/.github/workflows/zig.yml@main
     with:
-      targets: x86_64-windows-gnu wasm32-wasi
+      targets: x86_64-windows-gnu aarch64-macos aarch64-linux-android wasm32-wasi
     secrets: inherit

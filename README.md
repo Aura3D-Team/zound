@@ -58,6 +58,8 @@ Needs Zig 0.17.1, and SDL3 for sound. Ogg Vorbis is read by [stb_vorbis](https:/
 | `zig build test-leaks` | the tests again, with each allocation failing in turn: nothing may leak or crash |
 | `zig build docs` | API documentation, in `zig-out/docs` |
 | `zig build lint` | check the code against the standard. `-- --fix` formats it |
+| `-Dtarget=x86_64-windows-gnu`, `aarch64-macos`, `wasm32-wasi` | cross-compiles, tests included |
+| `-Dtarget=aarch64-linux-android --libc <file>` | the same. The file says where the NDK has its libc: `zig libc` prints an example |
 | `-Ddevice=sdl3` or `-Ddevice=none` | with or without `zound_sdl3`, on the SDL3 installed here (pkg-config `sdl3`). Native builds default to `sdl3` |
 
 `SDL_AUDIO_DRIVER=disk` writes what would play to `sdlaudio.raw` (float, interleaved), to check the output without speakers.
